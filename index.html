@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="sr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celestix | Kompletiranje Porudžbine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css?family=Cinzel:wght@700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #000000;
+            --bg-glass: rgba(20, 20, 20, 0.75);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-primary: #FFFFFF;
+            --text-secondary: #CCCCCC;
+            --primary-accent: #B238FF;
+            --secondary-accent: #E500C3;
+            --wu-blue: #007CFF;
+            /* Western Union Blue */
+            --font-naslov: 'Cinzel', serif;
+            --font-telo: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-telo);
+            background: radial-gradient(ellipse at top center, #1a1a1a 0%, #000000 70%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .glass-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .text-gradient {
+            background: -webkit-linear-gradient(45deg, var(--primary-accent) 40%, var(--secondary-accent) 60%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-naslov);
+        }
+
+        .form-input {
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-accent);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(178, 56, 255, 0.2);
+        }
+
+        ::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            opacity: 0.6;
+            cursor: pointer;
+        }
+
+        .btn-wu {
+            background-color: transparent;
+            border: 2px solid var(--wu-blue);
+            color: var(--wu-blue);
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-wu:hover {
+            background-color: var(--wu-blue);
+            color: white;
+            box-shadow: 0 0 15px rgba(0, 124, 255, 0.4);
+        }
+
+        .btn-confirm {
+            background-image: linear-gradient(45deg, var(--primary-accent) 40%, var(--secondary-accent) 60%);
+            color: #101010;
+            font-weight: 700;
+            border: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 25px 0 rgba(178, 56, 255, 0.2);
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 35px 0 rgba(229, 0, 195, 0.3);
+        }
+
+        .pulse-price {
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Sekcije unutar forme */
+        .form-section-title {
+            font-size: 0.875rem;
+            color: var(--primary-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="w-full py-6 z-50">
+        <div class="container mx-auto px-6 text-center">
+            <span class="text-3xl tracking-wider text-gradient font-black" style="font-family: var(--font-naslov);">CELESTIX</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6 relative z-10">
+        <!-- Background Elements -->
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-purple-600/20 rounded-full blur-[100px] -z-10"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-pink-600/20 rounded-full blur-[100px] -z-10"></div>
+
+        <div class="glass-card w-full max-w-2xl p-6 md:p-10 relative overflow-hidden">
+            <!-- Tajmer traka -->
+            <div class="absolute top-0 left-0 w-full bg-red-900/40 border-b border-red-500/30 py-2 text-center">
+                <p class="text-red-200 text-xs font-bold tracking-widest uppercase animate-pulse">
+                    <i class="fas fa-clock mr-2"></i> Ponuda ističe za: <span id="countdown">23:59:59</span>
+                </p>
+            </div>
+
+            <div class="text-center mt-8 mb-8">
+                <h1 class="text-2xl md:text-3xl mb-2 text-white">Kompletna Natalna Karta</h1>
+                <div class="flex items-center justify-center gap-4 my-4">
+                    <span class="text-xl text-gray-500 line-through decoration-red-500">35 €</span>
+                    <span class="text-4xl md:text-5xl font-black text-white pulse-price">27 €</span>
+                </div>
+                <p class="text-xs text-green-400 font-medium">Samo u naredna 24h</p>
+            </div>
+
+            <!-- GLAVNA FORMA -->
+            <form action="https://formspree.io/f/mzznaoke" method="POST" class="space-y-8">
+                
+                <!-- 1. DEO: PODACI ZA ANALIZU -->
+                <div>
+                    <h3 class="form-section-title"><i class="fas fa-user-astronaut mr-2"></i>Korak 1: Tvoji Podaci</h3>
+                    <p class="text-xs text-gray-400 mb-4">Potrebni su nam ovi podaci za izradu tvoje karte.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Datum -->
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 mb-1">Datum Rođenja</label>
+                            <input type="date" name="birthdate" required class="w-full px-4 py-3 rounded-lg form-input text-sm">
+                        </div>
+                        <!-- Vreme -->
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 mb-1">Vreme Rođenja</label>
+                            <input type="time" name="birthtime" required class="w-full px-4 py-3 rounded-lg form-input text-sm">
+                        </div>
+                    </div>
+                    
+                    <!-- Mesto -->
+                    <div class="mt-4">
+                        <label class="block text-xs font-medium text-gray-300 mb-1">Mesto Rođenja</label>
+                        <input type="text" name="birthplace" required placeholder="Npr. Beograd, Srbija" class="w-full px-4 py-3 rounded-lg form-input text-sm">
+                    </div>
+                </div>
+
+                <!-- 2. DEO: PLAĆANJE -->
+                <div>
+                    <h3 class="form-section-title"><i class="fas fa-wallet mr-2"></i>Korak 2: Uplata</h3>
+                    
+                     <!-- Link ka Western Unionu -->
+                    <a href="https://www.westernunion.com/rs/en/home.html" target="_blank" 
+                       class="block w-full py-3 rounded-lg text-center btn-wu mb-3 text-sm font-bold">
+                       <i class="fas fa-external-link-alt mr-2"></i> Idi na Western Union (Srbija)
+                    </a>
+                    
+                    <p class="text-center text-xs text-gray-400 mb-4 italic">
+                        *Za manje od minut napravite nalog i pošaljite novac.
+                    </p>
+
+                    <!-- Podaci za primaoca -->
+                    <div class="bg-white/5 p-4 rounded-lg border border-white/10 space-y-2 text-sm mb-4">
+                        <div class="flex justify-between border-b border-white/5 pb-2">
+                            <span class="text-gray-400">Primalac:</span>
+                            <span class="font-bold text-white tracking-wide">Nikola Spiridonovic</span>
+                        </div>
+                        <div class="flex justify-between border-b border-white/5 pb-2 pt-2">
+                            <span class="text-gray-400">Država:</span>
+                            <span class="text-white">Srbija</span>
+                        </div>
+                         <div class="flex justify-between pt-2">
+                            <span class="text-gray-400">Svrha:</span>
+                            <span class="text-white">Natalna karta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. DEO: POTVRDA -->
+                <div>
+                    <h3 class="form-section-title"><i class="fas fa-check-double mr-2"></i>Korak 3: Potvrda</h3>
+                    
+                    <div class="space-y-4">
+                        <!-- Email -->
+                        <div>
+                            <label for="email" class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">
+                                Vaš Email (Gde šaljemo analizu)
+                            </label>
+                            <input type="email" name="email" id="email" required placeholder="primer@gmail.com"
+                                class="w-full px-4 py-3 rounded-lg form-input text-sm">
+                        </div>
+
+                        <!-- MTCN Code -->
+                        <div>
+                            <label for="mtcn" class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">
+                                MTCN (Kontrolni Broj)
+                            </label>
+                            <input type="text" name="mtcn" id="mtcn" required placeholder="Unesite 10-cifreni kod"
+                                class="w-full px-4 py-3 rounded-lg form-input text-sm font-mono tracking-widest text-center border-primary-accent/50">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden Info -->
+                <input type="hidden" name="Proizvod" value="Natalna Karta (Promo 27e)">
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full py-4 rounded-full btn-confirm text-base uppercase tracking-wider font-bold shadow-lg">
+                    <i class="fas fa-paper-plane mr-2"></i> Pošalji Podatke i Završi
+                </button>
+                
+                <p class="text-center text-xs text-gray-500 mt-2">
+                    Analizu dobijate u roku od 3-5 radnih dana na uneti email.
+                </p>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 border-t border-white/5">
+        <div class="container mx-auto px-6 text-center text-gray-600 text-sm">
+            <p>© 2025 CELESTIX. Sva prava zadržana.</p>
+        </div>
+    </footer>
+
+    <!-- Countdown Script -->
+    <script>
+        let timeLeft = 24 * 60 * 60; // 24 sata
+        
+        if(localStorage.getItem('celestix_timer_v2')) {
+            const savedTime = parseInt(localStorage.getItem('celestix_timer_v2'));
+            if (savedTime > 0) timeLeft = savedTime;
+        }
+
+        const countdownEl = document.getElementById('countdown');
+
+        const timerInterval = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                countdownEl.innerHTML = "ISTEKLO";
+                return;
+            }
+
+            timeLeft--;
+            localStorage.setItem('celestix_timer_v2', timeLeft);
+
+            const hours = Math.floor(timeLeft / 3600);
+            const minutes = Math.floor((timeLeft % 3600) / 60);
+            const seconds = timeLeft % 60;
+
+            countdownEl.innerHTML = 
+                `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }, 1000);
+    </script>
+</body>
+</html>
